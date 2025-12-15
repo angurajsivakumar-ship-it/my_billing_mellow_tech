@@ -58,6 +58,8 @@ class BillingController extends Controller
             event(new InvoiceGenerated($invoice));
             $urlForInvoicePdf = route('web.invoice.generate', $invoice->id);
             $invoice->url_to_navigate = $urlForInvoicePdf;
+
+            
             return $this->successResponse($invoice, config('common.success.simple_success'));
         } catch (\Exception $e) {
           return $this->errorResponse($e, config('common.errors.went_wrong'));
